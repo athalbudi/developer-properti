@@ -2,23 +2,14 @@ import React, { useCallback, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 
-import {
-   Badge,
-   Card,
-   EmptyState,
-   ScreenShell,
-   Skeleton,
-   SkeletonList,
-   SlideInView,
-   TextButton,
-   SectionTitle,
-   StatusBanner,
-   CountUpNumber,
-  } from "../../components/ui";
+import { Badge, Card, EmptyState, ScreenShell, Skeleton, SkeletonList, SlideInView, TextButton, SectionTitle, StatusBanner } from "../../components/ui";
+import { MetricCard } from "../../components/MetricCard";
+import { mockCriticalIssues, mockPendingMilestones } from "../../services/mock-data";
 import { useAuth } from "../../hooks/useAuth";
 import { getFieldProjects } from "../../services/api";
-import { IssueItem, Milestone, ProjectSummary } from "../../types";
+import { ProjectSummary, IssueItem, Milestone } from "../../types";
 import { inferBannerTone } from "../../utils/format";
+import { c } from "../../theme/colors";
 
 export function ProjectDashboardScreen(): React.JSX.Element {
   const { auth, signOut } = useAuth();
@@ -29,27 +20,19 @@ export function ProjectDashboardScreen(): React.JSX.Element {
   const [pendingMilestones, setPendingMilestones] = useState<Milestone[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [banner, setBanner] = useState<string | null>(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
-  const loadData = useCallback(async () => {
-    if (!auth) {
-      return;
-    }
+const loadData = useCallback(async () => {
+     if (!auth) {
+       return;
+     }
 
-    const projectData = await getFieldProjects(auth);
-    setProjects(projectData);
+     const projectData = await getFieldProjects(auth);
+     setProjects(projectData);
 
-    const mockIssues: IssueItem[] = [
-      { id: "1", projectId: "p1", title: "Keterlambatan material atap", description: "Butuh approval", category: "Kualitas Pekerjaan", urgency: "TINGGI", status: "BARU", reporterName: "Engineer 1", createdAt: new Date().toISOString() },
-      { id: "2", projectId: "p2", title: "Cuaca tidak mendukung", description: "Pemotongan terpaksa", category: "Cuaca", urgency: "SEDANG", status: "SEDANG_DITANGANI", reporterName: "Engineer 2", createdAt: new Date().toISOString() },
-    ];
-    setCriticalIssues(mockIssues.filter((i) => i.urgency === "TINGGI" || i.urgency === "KRITIS"));
-
-    const mockMilestones: Milestone[] = [
-      { id: "m1", unitId: "u1", name: "Pekerjaan Pondasi", orderNo: 1, targetDate: "2026-06-01", status: "IN_PROGRESS", photos: [], checklist: [], checklistCompleted: 0, checklistTotal: 5 },
-      { id: "m2", unitId: "u2", name: "Pekerjaan Batu Dasar", orderNo: 2, targetDate: "2026-06-15", status: "NOT_STARTED", photos: [], checklist: [], checklistCompleted: 0, checklistTotal: 3 },
-    ];
-    setPendingMilestones(mockMilestones.filter((m) => m.status !== "COMPLETED"));
-  }, [auth]);
+     setCriticalIssues(mockCriticalIssues.filter((i) => i.urgency === "TINGGI" || i.urgency === "KRITIS"));
+     setPendingMilestones(mockPendingMilestones.filter((m) => m.status !== "COMPLETED"));
+   }, [auth]);
 
   useFocusEffect(
     useCallback(() => {
@@ -92,26 +75,16 @@ export function ProjectDashboardScreen(): React.JSX.Element {
   return (
     <ScreenShell
       title="Dashboard Proyek"
+      refreshing={isRefreshing}
+      onRefresh={async () => { setIsRefreshing(true); setBanner(null); try { await loadData(); } catch (e) { setBanner(e instanceof Error ? e.message : "Gagal memuat dashboard proyek"); } finally { setIsRefreshing(false); } }}
       subtitle={auth ? `${auth.user.fullName} • Project Manager` : ""}
 rightAction={<TextButton label="Logout" onPress={() => void signOut()} />}
      >
 <View style={styles.highlightRow}>
-         <Card style={styles.highlightCard}>
-           <Text style={styles.highlightLabel}>Total Proyek</Text>
-           <CountUpNumber value={projects.length} duration={800} style={styles.highlightValue} />
-         </Card>
-
-         <Card style={styles.highlightCard}>
-           <Text style={styles.highlightLabel}>Kendala Kritis</Text>
-           <CountUpNumber value={criticalIssues.length} duration={800} style={styles.highlightValue} />
-           <Badge label={criticalIssues.length > 0 ? "Perlu tindakan" : "Aman"} tone={criticalIssues.length > 0 ? "danger" : "success"} />
-         </Card>
-
-         <Card style={styles.highlightCard}>
-           <Text style={styles.highlightLabel}>Menunggu Approval</Text>
-           <CountUpNumber value={pendingMilestones.length} duration={800} style={styles.highlightValue} />
-         </Card>
-       </View>
+          <MetricCard label="Total Proyek" value={projects.length} animate />
+          <MetricCard label="Kendala Kritis" value={criticalIssues.length} animate tone={criticalIssues.length > 0 ? "danger" : "success"} />
+          <MetricCard label="Menunggu Approval" value={pendingMilestones.length} animate />
+        </View>
 
       <Card>
         <SectionTitle title="Aksi Cepat" caption="Akses fitur manajemen proyek" />
@@ -212,28 +185,13 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 10,
   },
-  highlightCard: {
-    flex: 1,
-    minWidth: 100,
-  },
-  highlightLabel: {
-    color: "#3a5f67",
-    fontSize: 12,
-    fontWeight: "700",
-    textTransform: "uppercase",
-  },
-  highlightValue: {
-    color: "#123d47",
-    fontSize: 26,
-    fontWeight: "800",
-  },
   sectionTitle: {
     fontSize: 16,
     fontWeight: "800",
-    color: "#153f49",
+    color: c.neutral800,
   },
   loadingText: {
-    color: "#4f6f77",
+    color: c.neutral600,
     fontSize: 14,
   },
   quickActionGrid: {
@@ -247,8 +205,8 @@ const styles = StyleSheet.create({
     minHeight: 72,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#cae1e5",
-    backgroundColor: "#f4fbfc",
+    borderColor: c.neutral200,
+    backgroundColor: c.neutral50,
     paddingHorizontal: 10,
     paddingVertical: 9,
     justifyContent: "center",
@@ -258,12 +216,12 @@ const styles = StyleSheet.create({
     opacity: 0.86,
   },
   quickActionTitle: {
-    color: "#184a55",
+    color: c.neutral800,
     fontSize: 13,
     fontWeight: "800",
   },
   quickActionCaption: {
-    color: "#4a7078",
+    color: c.neutral600,
     fontSize: 11,
     fontWeight: "600",
   },
@@ -271,7 +229,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   projectName: {
-    color: "#123b45",
+    color: c.neutral800,
     fontSize: 16,
     fontWeight: "800",
   },
@@ -280,18 +238,18 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   projectMeta: {
-    color: "#43616b",
+    color: c.neutral600,
     fontSize: 13,
   },
   progressTrack: {
     height: 10,
     borderRadius: 999,
-    backgroundColor: "#e1ecec",
+    backgroundColor: c.neutral200,
     overflow: "hidden",
   },
   progressFill: {
     height: "100%",
     borderRadius: 999,
-    backgroundColor: "#1a6d78",
+    backgroundColor: c.primary,
   },
 });

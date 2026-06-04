@@ -255,9 +255,10 @@ export function CustomerSupportScreen(): React.JSX.Element {
         ) : null}
 
         <PrimaryButton
-          label={isSubmitting ? "Mengirim..." : "Kirim Tiket"}
+          label="Kirim Tiket"
           onPress={() => void submitTicket()}
-          disabled={isSubmitting}
+          disabled={isSubmitting || !subject.trim() || !description.trim()}
+          loading={isSubmitting}
         />
       </Card>
 

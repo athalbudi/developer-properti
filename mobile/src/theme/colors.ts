@@ -70,4 +70,4 @@ export const c = {
    neutral700: colors.neutral[700],
    neutral800: colors.neutral[800],
    neutral900: colors.neutral[900],
- } as const;
+  } as const;

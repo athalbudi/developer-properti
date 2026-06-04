@@ -192,7 +192,7 @@ export function IssueFormScreen(): React.JSX.Element {
 
         {errorMessage ? <StatusBanner message={errorMessage} tone="danger" /> : null}
 
-        <PrimaryButton label={isSubmitting ? "Menyimpan..." : "Simpan Kendala"} onPress={handleSubmit} disabled={isSubmitting} />
+        <PrimaryButton label="Simpan Kendala" onPress={() => void handleSubmit()} disabled={isSubmitting || !title.trim() || !description.trim()} loading={isSubmitting} />
         <SecondaryButton label="Batal" onPress={() => navigation.goBack()} disabled={isSubmitting} />
       </Card>
     </ScreenShell>

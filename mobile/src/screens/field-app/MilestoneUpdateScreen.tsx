@@ -137,7 +137,7 @@ export function MilestoneUpdateScreen({ route }: MilestoneUpdateScreenProps): Re
         />
 
         <Text style={styles.label}>
-          Foto Bukti * <Text style={{ color: c.danger.bg }}>({selectedPhotoUris.length}/5)</Text>
+          Foto Bukti * <Text style={{ color: c.danger.text }}>({selectedPhotoUris.length}/5)</Text>
         </Text>
 
         {selectedPhotoUris.length > 0 && (
@@ -156,7 +156,7 @@ export function MilestoneUpdateScreen({ route }: MilestoneUpdateScreenProps): Re
           />
         )}
 
-        <Text style={{ fontSize: 12, color: c.danger.bg, marginTop: 4 }}>
+        <Text style={{ fontSize: 12, color: c.danger.text, marginTop: 4 }}>
           * Minimal 1 foto bukti wajib diisi (maksimal 5 foto)
         </Text>
 

@@ -67,7 +67,22 @@ export function LoginScreen(): React.JSX.Element {
     []
   );
 
+  const isEmailValid = (value: string): boolean => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(value.trim());
+  };
+
   const handleSignIn = async (): Promise<void> => {
+    if (!isEmailValid(email)) {
+      setErrorMessage("Format email tidak valid.");
+      return;
+    }
+
+    if (password.length < 6) {
+      setErrorMessage("Password minimal 6 karakter.");
+      return;
+    }
+
     setIsSubmitting(true);
     setErrorMessage(null);
 
@@ -156,7 +171,7 @@ export function LoginScreen(): React.JSX.Element {
 
           {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
 
-          <PrimaryButton label="Login" loading={isSubmitting} onPress={handleSignIn} />
+          <PrimaryButton label="Login" loading={isSubmitting} onPress={handleSignIn} disabled={!email.trim() || !password} />
 
           {isCheckingBiometric ? (
             <View style={styles.biometricLoader}>
@@ -197,6 +212,8 @@ export function LoginScreen(): React.JSX.Element {
                       setEmail(item.email);
                       setPassword(item.password);
                     }}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Login sebagai ${item.role}: ${item.email}`}
                     style={({ pressed }) => [styles.credentialPill, pressed && styles.credentialPressed]}
                   >
                     <Text style={styles.credentialRole}>{item.role}</Text>

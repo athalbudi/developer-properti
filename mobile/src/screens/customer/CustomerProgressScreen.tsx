@@ -3,24 +3,14 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
-import {
-   Badge,
-   Card,
-   EmptyState,
-   ScreenShell,
-   SecondaryButton,
-   SectionTitle,
-   AnimatedProgressBar,
-   SlideInView,
-   SkeletonList,
-   StatusBanner,
-  } from "../../components/ui";
+import { Badge, Card, EmptyState, ScreenShell, SecondaryButton, SectionTitle, AnimatedProgressBar, SlideInView, SkeletonList, StatusBanner } from "../../components/ui";
 import * as Haptics from "expo-haptics";
 import { useAuth } from "../../hooks/useAuth";
 import { getCustomerProgressData } from "../../services/api";
 import { Milestone } from "../../types";
 import { formatDate, formatMilestoneStatusLabel, inferBannerTone } from "../../utils/format";
 import type { CustomerStackParamList } from "../../navigation/types";
+import { c } from "../../theme/colors";
 
 function toneByStatus(status: Milestone["status"]): "neutral" | "warning" | "success" {
   if (status === "COMPLETED") {
@@ -167,12 +157,12 @@ export function CustomerProgressScreen(): React.JSX.Element {
 
 const styles = StyleSheet.create({
   summaryText: {
-    color: "#2f5a64",
+    color: c.neutral600,
     fontSize: 13,
     fontWeight: "700",
   },
   loadingText: {
-    color: "#4f6f77",
+    color: c.neutral600,
     fontSize: 14,
   },
   listWrap: {
@@ -186,16 +176,16 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-    color: "#123d47",
+    color: c.neutral800,
     fontSize: 15,
     fontWeight: "800",
   },
   meta: {
-    color: "#4a6870",
+    color: c.neutral600,
     fontSize: 12,
   },
   note: {
-    color: "#2a555f",
+    color: c.neutral600,
     fontSize: 13,
     fontWeight: "600",
   },
@@ -204,21 +194,21 @@ const styles = StyleSheet.create({
   },
   photoLink: {
     borderWidth: 1,
-    borderColor: "#c0d7db",
+    borderColor: c.neutral200,
     borderRadius: 10,
     padding: 8,
-    backgroundColor: "#f7fcfd",
+    backgroundColor: c.neutral50,
   },
   photoLinkPressed: {
     opacity: 0.8,
   },
   photoLabel: {
-    color: "#184753",
+    color: c.neutral800,
     fontSize: 12,
     fontWeight: "800",
   },
   photoUrl: {
-    color: "#37626b",
+    color: c.neutral600,
     fontSize: 12,
     marginTop: 2,
   },

@@ -257,6 +257,16 @@ const milestones: Milestone[] = [
   },
 ];
 
+export const mockCriticalIssues: IssueItem[] = [
+  { id: "1", projectId: "p1", title: "Keterlambatan material atap", description: "Butuh approval", category: "Kualitas Pekerjaan", urgency: "TINGGI", status: "BARU", reporterName: "Engineer 1", createdAt: new Date().toISOString() },
+  { id: "2", projectId: "p2", title: "Cuaca tidak mendukung", description: "Pemotongan terpaksa", category: "Cuaca", urgency: "SEDANG", status: "SEDANG_DITANGANI", reporterName: "Engineer 2", createdAt: new Date().toISOString() },
+];
+
+export const mockPendingMilestones: Milestone[] = [
+  { id: "m1", unitId: "u1", name: "Pekerjaan Pondasi", orderNo: 1, targetDate: "2026-06-01", status: "IN_PROGRESS", photos: [], checklist: [], checklistCompleted: 0, checklistTotal: 5 },
+  { id: "m2", unitId: "u2", name: "Pekerjaan Batu Dasar", orderNo: 2, targetDate: "2026-06-15", status: "NOT_STARTED", photos: [], checklist: [], checklistCompleted: 0, checklistTotal: 3 },
+];
+
 const issues: IssueItem[] = [
   {
     id: "issue-1",

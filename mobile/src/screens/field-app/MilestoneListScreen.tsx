@@ -2,15 +2,8 @@ import React, { useCallback, useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useFocusEffect, useRoute } from "@react-navigation/native";
 
-import {
-   Badge,
-   AnimatedProgressBar,
-   Card,
-   EmptyState,
-   ScreenShell,
-   SectionTitle,
-   StatusBanner,
- } from "../../components/ui";
+import { Badge, AnimatedProgressBar, Card, EmptyState, ScreenShell, SectionTitle, StatusBanner } from "../../components/ui";
+import { c } from "../../theme/colors";
 import { useAuth } from "../../hooks/useAuth";
 import { getUnitMilestones } from "../../services/api";
 import { Milestone } from "../../types";
@@ -149,22 +142,22 @@ const styles = StyleSheet.create({
   progressPercent: {
     fontSize: 28,
     fontWeight: "800",
-    color: "#123d47",
+    color: c.neutral800,
   },
   progressTrack: {
     width: "100%",
     height: 12,
     borderRadius: 999,
-    backgroundColor: "#e0ecee",
+    backgroundColor: c.neutral100,
     overflow: "hidden",
   },
   progressFill: {
     height: "100%",
-    backgroundColor: "#1f7f8a",
+    backgroundColor: c.primary,
     borderRadius: 999,
   },
   loadingText: {
-    color: "#4f6f77",
+    color: c.neutral600,
     fontSize: 14,
     textAlign: "center",
     paddingVertical: 20,
@@ -179,23 +172,23 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   milestoneName: {
-    color: "#123d47",
+    color: c.neutral800,
     fontSize: 15,
     fontWeight: "700",
   },
   milestoneMeta: {
-    color: "#4a6870",
+    color: c.neutral600,
     fontSize: 12,
     marginTop: 2,
   },
   milestoneNote: {
-    color: "#5d6f77",
+    color: c.neutral600,
     fontSize: 12,
     marginTop: 4,
     fontStyle: "italic",
   },
   milestonePhotos: {
-    color: "#3d6670",
+    color: c.neutral600,
     fontSize: 12,
     marginTop: 8,
   },
@@ -203,7 +196,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: "#e5ecee",
+    borderTopColor: c.neutral200,
   },
   checklistHeader: {
     flexDirection: "row",
@@ -213,11 +206,11 @@ const styles = StyleSheet.create({
   checklistTitle: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#3a5f67",
+    color: c.neutral600,
   },
   checklistProgress: {
     fontSize: 12,
-    color: "#547078",
+    color: c.neutral600,
   },
   checklistItems: {
     gap: 4,
@@ -232,14 +225,14 @@ const styles = StyleSheet.create({
     height: 16,
     borderRadius: 3,
     borderWidth: 1,
-    borderColor: "#97bbc0",
-    backgroundColor: "#f8fcfc",
+    borderColor: c.neutral400,
+    backgroundColor: c.neutral50,
     alignItems: "center",
     justifyContent: "center",
   },
   checkboxChecked: {
-    backgroundColor: "#1f7f8a",
-    borderColor: "#1f7f8a",
+    backgroundColor: c.primary,
+    borderColor: c.primary,
   },
   checkboxMark: {
     color: "#ffffff",
@@ -248,15 +241,15 @@ const styles = StyleSheet.create({
   },
   checklistItemText: {
     fontSize: 12,
-    color: "#4a6f78",
+    color: c.neutral600,
   },
   checklistItemDone: {
     textDecorationLine: "line-through",
-    color: "#7a949e",
+    color: c.neutral500,
   },
   checklistMore: {
     fontSize: 11,
-    color: "#547078",
+    color: c.neutral600,
     fontStyle: "italic",
     marginTop: 2,
   },

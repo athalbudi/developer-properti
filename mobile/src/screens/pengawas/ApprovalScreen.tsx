@@ -5,10 +5,13 @@ import { useFocusEffect } from "@react-navigation/native";
 import {
   Badge,
   Card,
+  ConfirmationDialog,
   EmptyState,
   PrimaryButton,
+  SecondaryButton,
   ScreenShell,
   SectionTitle,
+  SkeletonList,
   StatusBanner,
 } from "../../components/ui";
 import { useAuth } from "../../hooks/useAuth";
@@ -31,6 +34,7 @@ export function ApprovalScreen(): React.JSX.Element {
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [banner, setBanner] = useState<string | null>(null);
+  const [rejectTarget, setRejectTarget] = useState<string | null>(null);
 
   const loadApprovals = useCallback(async () => {
     if (!auth) {
@@ -113,6 +117,7 @@ export function ApprovalScreen(): React.JSX.Element {
 
       setPendingApprovals((prev) => prev.filter((item) => item.id !== id));
       setBanner("Approval ditolak.");
+      setRejectTarget(null);
 
       setIsSubmitting(false);
     },
@@ -142,9 +147,7 @@ export function ApprovalScreen(): React.JSX.Element {
       {banner ? <StatusBanner message={banner} tone={inferBannerTone(banner)} /> : null}
 
       {isLoading ? (
-        <Card>
-          <Text style={styles.loadingText}>Memuat antrian approval...</Text>
-        </Card>
+        <SkeletonList count={3} />
       ) : pendingApprovals.length === 0 ? (
         <EmptyState message="Tidak ada approval yang menunggu." />
       ) : (
@@ -171,9 +174,9 @@ export function ApprovalScreen(): React.JSX.Element {
                     onPress={() => void handleApprove(item.id)}
                     disabled={isSubmitting}
                   />
-                  <PrimaryButton
+                  <SecondaryButton
                     label="Tolak"
-                    onPress={() => void handleReject(item.id)}
+                    onPress={() => setRejectTarget(item.id)}
                     disabled={isSubmitting}
                   />
                 </View>
@@ -181,6 +184,16 @@ export function ApprovalScreen(): React.JSX.Element {
           ))}
         </View>
       )}
+
+      <ConfirmationDialog
+        visible={rejectTarget !== null}
+        title="Tolak Approval?"
+        message="Apakah Anda yakin ingin menolak approval ini? Tindakan ini tidak dapat dibatalkan."
+        confirmLabel="Tolak"
+        cancelLabel="Batal"
+        onConfirm={() => { if (rejectTarget) void handleReject(rejectTarget); }}
+        onCancel={() => setRejectTarget(null)}
+      />
     </ScreenShell>
   );
 }

@@ -316,6 +316,8 @@ const todayDate = new Date().toISOString().split("T")[0];
       {/* Floating Action Button */}
       <Pressable
         onPress={() => setShowForm(true)}
+        accessibilityRole="button"
+        accessibilityLabel="Buat laporan harian baru"
         style={({ pressed }) => [
           styles.fab,
           pressed && { opacity: 0.8 },

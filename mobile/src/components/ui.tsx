@@ -100,77 +100,77 @@ export function OfflineBanner(): React.JSX.Element {
 }
 
 export function Card({
-   children,
-   style,
- }: PropsWithChildren<{ style?: StyleProp<ViewStyle> }>): React.JSX.Element {
-   return <View style={[styles.card, style]}>{children}</View>;
- }
+  children,
+  style,
+}: PropsWithChildren<{ style?: StyleProp<ViewStyle> }>): React.JSX.Element {
+  return <View style={[styles.card, style]}>{children}</View>;
+}
 
 export function FadeInView({
-   children,
-   delay = 0,
-   duration = 300,
-   style,
- }: PropsWithChildren<{
-   delay?: number;
-   duration?: number;
-   style?: StyleProp<ViewStyle>;
- }>): React.JSX.Element {
-   const opacity = React.useRef(new Animated.Value(0)).current;
+  children,
+  delay = 0,
+  duration = 300,
+  style,
+}: PropsWithChildren<{
+  delay?: number;
+  duration?: number;
+  style?: StyleProp<ViewStyle>;
+}>): React.JSX.Element {
+  const opacity = React.useRef(new Animated.Value(0)).current;
 
-   useEffect(() => {
-     Animated.timing(opacity, {
-       toValue: 1,
-       duration,
-       delay,
-       useNativeDriver: true,
-     }).start();
-   }, [delay, duration, opacity]);
+  useEffect(() => {
+    Animated.timing(opacity, {
+      toValue: 1,
+      duration,
+      delay,
+      useNativeDriver: true,
+    }).start();
+  }, [delay, duration, opacity]);
 
-   return <Animated.View style={[{ opacity }, style]}>{children}</Animated.View>;
- }
+  return <Animated.View style={[{ opacity }, style]}>{children}</Animated.View>;
+}
 
 export function SlideInView({
-   children,
-   delay = 0,
-   duration = 300,
-   direction = "up",
-   style,
- }: PropsWithChildren<{
-   delay?: number;
-   duration?: number;
-   direction?: "up" | "down" | "left" | "right";
-   style?: StyleProp<ViewStyle>;
- }>): React.JSX.Element {
-   const translateX = React.useRef(new Animated.Value(0)).current;
-   const translateY = React.useRef(new Animated.Value(0)).current;
-   const opacity = React.useRef(new Animated.Value(0)).current;
+  children,
+  delay = 0,
+  duration = 300,
+  direction = "up",
+  style,
+}: PropsWithChildren<{
+  delay?: number;
+  duration?: number;
+  direction?: "up" | "down" | "left" | "right";
+  style?: StyleProp<ViewStyle>;
+}>): React.JSX.Element {
+  const translateX = React.useRef(new Animated.Value(0)).current;
+  const translateY = React.useRef(new Animated.Value(0)).current;
+  const opacity = React.useRef(new Animated.Value(0)).current;
 
-   useEffect(() => {
-     const toValue = 0;
-     if (direction === "up") {
-       translateY.setValue(20);
-     } else if (direction === "down") {
-       translateY.setValue(-20);
-     } else if (direction === "left") {
-       translateX.setValue(20);
-     } else {
-       translateX.setValue(-20);
-     }
+  useEffect(() => {
+    const toValue = 0;
+    if (direction === "up") {
+      translateY.setValue(20);
+    } else if (direction === "down") {
+      translateY.setValue(-20);
+    } else if (direction === "left") {
+      translateX.setValue(20);
+    } else {
+      translateX.setValue(-20);
+    }
 
-     Animated.parallel([
-       Animated.timing(opacity, { toValue: 1, duration, delay, useNativeDriver: true }),
-       Animated.timing(translateX, { toValue, duration, delay, useNativeDriver: true }),
-       Animated.timing(translateY, { toValue, duration, delay, useNativeDriver: true }),
-     ]).start();
-   }, [delay, duration, direction, opacity, translateX, translateY]);
+    Animated.parallel([
+      Animated.timing(opacity, { toValue: 1, duration, delay, useNativeDriver: true }),
+      Animated.timing(translateX, { toValue, duration, delay, useNativeDriver: true }),
+      Animated.timing(translateY, { toValue, duration, delay, useNativeDriver: true }),
+    ]).start();
+  }, [delay, duration, direction, opacity, translateX, translateY]);
 
-   return (
-     <Animated.View style={[{ opacity, transform: [{ translateX }, { translateY }] }, style]}>
-       {children}
-     </Animated.View>
-   );
- }
+  return (
+    <Animated.View style={[{ opacity, transform: [{ translateX }, { translateY }] }, style]}>
+      {children}
+    </Animated.View>
+  );
+}
 
 export function SectionTitle({ title, caption }: { title: string; caption?: string }): React.JSX.Element {
   return (
@@ -244,54 +244,57 @@ export function StatusBanner({
 }
 
 export function PrimaryButton({
-   label,
-   onPress,
-   disabled,
-   loading,
- }: {
-   label: string;
-   onPress: () => void;
-   disabled?: boolean;
-   loading?: boolean;
- }): React.JSX.Element {
-   const scaleAnim = React.useRef(new Animated.Value(1)).current;
+  label,
+  onPress,
+  disabled,
+  loading,
+}: {
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
+  loading?: boolean;
+}): React.JSX.Element {
+  const scaleAnim = React.useRef(new Animated.Value(1)).current;
 
-   const handlePressIn = () => {
-     Animated.spring(scaleAnim, {
-       toValue: 0.97,
-       useNativeDriver: true,
-       speed: 50,
-       bounciness: 0,
-     }).start();
-   };
+  const handlePressIn = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 0.97,
+      useNativeDriver: true,
+      speed: 50,
+      bounciness: 0,
+    }).start();
+  };
 
-   const handlePressOut = () => {
-     Animated.spring(scaleAnim, {
-       toValue: 1,
-       useNativeDriver: true,
-       speed: 30,
-       bounciness: 4,
-     }).start();
-   };
+  const handlePressOut = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 1,
+      useNativeDriver: true,
+      speed: 30,
+      bounciness: 4,
+    }).start();
+  };
 
-   return (
-     <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
-       <Pressable
-         onPressIn={handlePressIn}
-         onPressOut={handlePressOut}
-         onPress={onPress}
-         disabled={disabled || loading}
-         style={({ pressed }) => [
-           styles.primaryButton,
-           (disabled || loading) && styles.buttonDisabled,
-           pressed && !disabled && !loading && styles.buttonPressed,
-         ]}
-       >
-         {loading ? <ActivityIndicator color="#ffffff" /> : <Text style={styles.primaryButtonText}>{label}</Text>}
-       </Pressable>
-     </Animated.View>
-   );
- }
+  return (
+    <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
+      <Pressable
+        onPressIn={handlePressIn}
+        onPressOut={handlePressOut}
+        onPress={onPress}
+        disabled={disabled || loading}
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        accessibilityState={{ disabled: disabled || loading, busy: loading }}
+        style={({ pressed }) => [
+          styles.primaryButton,
+          (disabled || loading) && styles.buttonDisabled,
+          pressed && !disabled && !loading && styles.buttonPressed,
+        ]}
+      >
+        {loading ? <ActivityIndicator color="#ffffff" /> : <Text style={styles.primaryButtonText}>{label}</Text>}
+      </Pressable>
+    </Animated.View>
+  );
+}
 
 export function SecondaryButton({
   label,
@@ -306,6 +309,9 @@ export function SecondaryButton({
     <Pressable
       onPress={onPress}
       disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled }}
       style={({ pressed }) => [
         styles.secondaryButton,
         disabled && styles.buttonDisabled,
@@ -330,6 +336,8 @@ export function TextButton({
     <Pressable
       onPress={onPress}
       disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
       style={({ pressed }) => [
         styles.textButton,
         disabled && styles.buttonDisabled,
@@ -338,89 +346,14 @@ export function TextButton({
     >
       <Text style={styles.textButtonText}>{label}</Text>
     </Pressable>
-  );
-}
-
-type TabIconName = React.ComponentProps<typeof Ionicons>["name"];
-
-export function IconButton({
-  icon,
-  onPress,
-  disabled,
-  size = 24,
-}: {
-  icon: TabIconName;
-  onPress: () => void;
-  disabled?: boolean;
-  size?: number;
-}): React.JSX.Element {
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={disabled}
-      style={({ pressed }) => [
-        styles.iconButton,
-        disabled && styles.buttonDisabled,
-        pressed && !disabled && styles.buttonPressed,
-      ]}
-    >
-      <Ionicons name={icon} size={size} color="#117a85" />
-    </Pressable>
-  );
-}
-
-export function LabeledInput({
-  label,
-  hint,
-  ...inputProps
-}: TextInputProps & { label: string; hint?: string }): React.JSX.Element {
-  const [isFocused, setIsFocused] = React.useState(false);
-
-  return (
-    <View style={styles.inputWrap}>
-      <Text style={styles.inputLabel}>{label}</Text>
-      <TextInput
-        placeholderTextColor="#70848a"
-        {...inputProps}
-        onFocus={(event) => {
-          setIsFocused(true);
-          inputProps.onFocus?.(event);
-        }}
-        onBlur={(event) => {
-          setIsFocused(false);
-          inputProps.onBlur?.(event);
-        }}
-        style={[styles.input, isFocused && styles.inputFocused, inputProps.style]}
-      />
-      {hint ? <Text style={styles.inputHint}>{hint}</Text> : null}
-    </View>
-  );
-}
-
-export function EmptyState({ message, actionLabel, onAction }: { message: string; actionLabel?: string; onAction?: () => void }): React.JSX.Element {
-  return (
-    <View style={styles.emptyWrap}>
-      <Text style={styles.emptyText}>{message}</Text>
-      {actionLabel && onAction ? (
-        <Pressable onPress={onAction} style={styles.emptyAction}>
-          <Text style={styles.emptyActionText}>{actionLabel}</Text>
-        </Pressable>
-      ) : null}
-    </View>
-  );
-}
-
-export function Skeleton({ width, height, borderRadius = 4, style }: { width: number | string; height: number; borderRadius?: number; style?: StyleProp<ViewStyle> }): React.JSX.Element {
-  const opacity = React.useRef(new Animated.Value(0.3)).current;
-
   React.useEffect(() => {
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(opacity, { toValue: 1, duration: 800, useNativeDriver: true }),
-        Animated.timing(opacity, { toValue: 0.3, duration: 800, useNativeDriver: true }),
-      ])
-    ).start();
-  }, [opacity]);
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(opacity, { toValue: 1, duration: 800, useNativeDriver: true }),
+          Animated.timing(opacity, { toValue: 0.3, duration: 800, useNativeDriver: true }),
+        ])
+      ).start();
+    }, [opacity]);
 
   return <Animated.View style={[{ width: width as number, height, borderRadius, backgroundColor: c.neutral200 }, style, { opacity }]} />;
 }
@@ -440,149 +373,149 @@ export function SkeletonList({ count = 3 }: { count?: number }): React.JSX.Eleme
 }
 
 export function ConfirmationDialog({
-   visible,
-   title,
-   message,
-   confirmLabel = "Ya",
-   cancelLabel = "Batal",
-   onConfirm,
-   onCancel,
- }: {
-   visible: boolean;
-   title: string;
-   message: string;
-   confirmLabel?: string;
-   cancelLabel?: string;
-   onConfirm: () => void;
-   onCancel: () => void;
- }): React.JSX.Element | null {
-   if (!visible) {
-     return null;
-   }
+  visible,
+  title,
+  message,
+  confirmLabel = "Ya",
+  cancelLabel = "Batal",
+  onConfirm,
+  onCancel,
+}: {
+  visible: boolean;
+  title: string;
+  message: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  onConfirm: () => void;
+  onCancel: () => void;
+}): React.JSX.Element | null {
+  if (!visible) {
+    return null;
+  }
 
-   return (
-     <View style={styles.dialogOverlay}>
-       <View style={styles.dialogBox}>
-         <Text style={styles.dialogTitle}>{title}</Text>
-         <Text style={styles.dialogMessage}>{message}</Text>
-         <View style={styles.dialogButtons}>
-           <SecondaryButton label={cancelLabel} onPress={onCancel} />
-           <PrimaryButton label={confirmLabel} onPress={onConfirm} />
-         </View>
-       </View>
-     </View>
-   );
- }
+  return (
+    <View style={styles.dialogOverlay}>
+      <View style={styles.dialogBox}>
+        <Text style={styles.dialogTitle}>{title}</Text>
+        <Text style={styles.dialogMessage}>{message}</Text>
+        <View style={styles.dialogButtons}>
+          <SecondaryButton label={cancelLabel} onPress={onCancel} />
+          <PrimaryButton label={confirmLabel} onPress={onConfirm} />
+        </View>
+      </View>
+    </View>
+  );
+}
 
 interface AnimatedProgressBarProps {
-   progress: number;
-   height?: number;
-   color?: string;
-   backgroundColor?: string;
-   duration?: number;
-   style?: ViewStyle;
- }
+  progress: number;
+  height?: number;
+  color?: string;
+  backgroundColor?: string;
+  duration?: number;
+  style?: ViewStyle;
+}
 
 export function AnimatedProgressBar({
-   progress,
-   height = 6,
-   color = c.primary,
-   backgroundColor = c.neutral200,
-   duration = 800,
-   style,
-  }: AnimatedProgressBarProps): React.JSX.Element {
-   const widthAnim = React.useRef(new Animated.Value(0)).current;
+  progress,
+  height = 6,
+  color = c.primary,
+  backgroundColor = c.neutral200,
+  duration = 800,
+  style,
+}: AnimatedProgressBarProps): React.JSX.Element {
+  const widthAnim = React.useRef(new Animated.Value(0)).current;
 
-   useEffect(() => {
-     Animated.timing(widthAnim, {
-       toValue: progress,
-       duration,
-       delay: 200,
-       useNativeDriver: false,
-     }).start();
-   }, [progress, duration, widthAnim]);
+  useEffect(() => {
+    Animated.timing(widthAnim, {
+      toValue: progress,
+      duration,
+      delay: 200,
+      useNativeDriver: false,
+    }).start();
+  }, [progress, duration, widthAnim]);
 
-   return (
-     <View
-       style={[
-         { height, backgroundColor, borderRadius: height / 2, overflow: "hidden" },
-         style,
-       ]}
-     >
-       <Animated.View
-         style={{
-           height,
-           borderRadius: height / 2,
-           backgroundColor: color,
-           width: widthAnim.interpolate({
-             inputRange: [0, 100],
-             outputRange: ["0%", "100%"],
-           }),
-         }}
-       />
-     </View>
-   );
-  }
+  return (
+    <View
+      style={[
+        { height, backgroundColor, borderRadius: height / 2, overflow: "hidden" },
+        style,
+      ]}
+    >
+      <Animated.View
+        style={{
+          height,
+          borderRadius: height / 2,
+          backgroundColor: color,
+          width: widthAnim.interpolate({
+            inputRange: [0, 100],
+            outputRange: ["0%", "100%"],
+          }),
+        }}
+      />
+    </View>
+  );
+}
 
 interface CountUpNumberProps {
-   value: number;
-   duration?: number;
-   suffix?: string;
-   prefix?: string;
-   style?: TextStyle;
-   decimals?: number;
-  }
+  value: number;
+  duration?: number;
+  suffix?: string;
+  prefix?: string;
+  style?: TextStyle;
+  decimals?: number;
+}
 
 export function CountUpNumber({
-    value,
-    duration = 1000,
-    suffix = "",
-    prefix = "",
-    style,
-    decimals = 0,
-  }: CountUpNumberProps): React.JSX.Element {
-    const [displayValue, setDisplayValue] = useState(0);
-    const startTime = useRef<number | null>(null);
-    const frameRef = useRef<ReturnType<typeof requestAnimationFrame> | null>(null);
-    const startValue = useRef(0);
+  value,
+  duration = 1000,
+  suffix = "",
+  prefix = "",
+  style,
+  decimals = 0,
+}: CountUpNumberProps): React.JSX.Element {
+  const [displayValue, setDisplayValue] = useState(0);
+  const startTime = useRef<number | null>(null);
+  const frameRef = useRef<ReturnType<typeof requestAnimationFrame> | null>(null);
+  const startValue = useRef(0);
 
-    useEffect(() => {
-      startValue.current = 0;
-      startTime.current = null;
+  useEffect(() => {
+    startValue.current = 0;
+    startTime.current = null;
 
-      const animate = (timestamp: number) => {
-        if (startTime.current === null) startTime.current = timestamp;
-        const elapsed = timestamp - startTime.current;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const current = startValue.current + (value - startValue.current) * eased;
-        setDisplayValue(
-          Math.round(current * Math.pow(10, decimals)) / Math.pow(10, decimals)
-        );
-        if (progress < 1) {
-          frameRef.current = requestAnimationFrame(animate);
-        }
-      };
+    const animate = (timestamp: number) => {
+      if (startTime.current === null) startTime.current = timestamp;
+      const elapsed = timestamp - startTime.current;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = startValue.current + (value - startValue.current) * eased;
+      setDisplayValue(
+        Math.round(current * Math.pow(10, decimals)) / Math.pow(10, decimals)
+      );
+      if (progress < 1) {
+        frameRef.current = requestAnimationFrame(animate);
+      }
+    };
 
-      frameRef.current = requestAnimationFrame(animate);
+    frameRef.current = requestAnimationFrame(animate);
 
-      return () => {
-        if (frameRef.current) cancelAnimationFrame(frameRef.current);
-      };
-    }, [value, duration, decimals]);
+    return () => {
+      if (frameRef.current) cancelAnimationFrame(frameRef.current);
+    };
+  }, [value, duration, decimals]);
 
-    return (
-      <Text style={style}>
-        {prefix}{displayValue.toFixed(decimals)}{suffix}
-      </Text>
-    );
-  }
+  return (
+    <Text style={style}>
+      {prefix}{displayValue.toFixed(decimals)}{suffix}
+    </Text>
+  );
+}
 
-  const styles = StyleSheet.create({
-   safeArea: {
-     flex: 1,
-     backgroundColor: c.neutral50,
-   },
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: c.neutral50,
+  },
   headerRow: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -668,28 +601,28 @@ export function CountUpNumber({
   badgeWarning: {
     backgroundColor: c.warning.bg,
   },
-badgeDanger: {
-     backgroundColor: c.danger.bg,
-   },
-   badgeInfo: {
-     backgroundColor: c.info.bg,
-   },
-   badgeLabelNeutral: {
-     color: c.neutral600,
-   },
-   badgeLabelSuccess: {
-     color: c.success.text,
-   },
-   badgeLabelWarning: {
-     color: c.warning.text,
-   },
-   badgeLabelDanger: {
-     color: c.danger.text,
-   },
-   badgeLabelInfo: {
-     color: c.info.text,
-   },
-   statusBanner: {
+  badgeDanger: {
+    backgroundColor: c.danger.bg,
+  },
+  badgeInfo: {
+    backgroundColor: c.info.bg,
+  },
+  badgeLabelNeutral: {
+    color: c.neutral600,
+  },
+  badgeLabelSuccess: {
+    color: c.success.text,
+  },
+  badgeLabelWarning: {
+    color: c.warning.text,
+  },
+  badgeLabelDanger: {
+    color: c.danger.text,
+  },
+  badgeLabelInfo: {
+    color: c.info.text,
+  },
+  statusBanner: {
     borderRadius: 8,
     borderWidth: 1,
     paddingHorizontal: 12,
@@ -729,8 +662,8 @@ badgeDanger: {
     color: c.danger.text,
   },
   primaryButton: {
-    borderRadius: 8,
-    minHeight: 36,
+    borderRadius: 10,
+    minHeight: 48,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: c.primary600,
@@ -742,7 +675,7 @@ badgeDanger: {
     fontSize: 14,
   },
   secondaryButton: {
-    borderRadius: 8,
+    borderRadius: 10,
     minHeight: 40,
     minWidth: 44,
     alignItems: "center",
@@ -812,6 +745,15 @@ badgeDanger: {
     color: c.neutral500,
     fontSize: 12,
   },
+  inputError: {
+    borderColor: c.danger.text,
+    borderWidth: 1.5,
+  },
+  inputErrorText: {
+    color: c.danger.text,
+    fontSize: 12,
+    fontWeight: "600",
+  },
   emptyWrap: {
     borderWidth: 1,
     borderColor: c.neutral200,
@@ -853,11 +795,16 @@ badgeDanger: {
   },
   dialogBox: {
     backgroundColor: "#ffffff",
-    borderRadius: 8,
-    padding: 20,
+    borderRadius: 16,
+    padding: 24,
     width: "100%",
     maxWidth: 340,
-    gap: 12,
+    gap: 14,
+    shadowColor: "#0f172a",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.15,
+    shadowRadius: 24,
+    elevation: 16,
   },
   dialogTitle: {
     fontSize: 18,

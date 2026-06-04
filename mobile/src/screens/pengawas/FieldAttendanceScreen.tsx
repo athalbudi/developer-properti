@@ -76,6 +76,7 @@ export function FieldAttendanceScreen(): React.JSX.Element {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [todayAttendance, setTodayAttendance] = useState<AttendanceItem | null>(null);
   const [checkoutNotes, setCheckoutNotes] = useState("");
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const checkInScale = useRef(new Animated.Value(1)).current;
   const pulseScale = useRef(new Animated.Value(1)).current;
@@ -289,7 +290,7 @@ export function FieldAttendanceScreen(): React.JSX.Element {
   }, [auth, todayAttendance, checkoutNotes]);
 
   return (
-    <ScreenShell title="Absensi Lapangan" subtitle="Catat kehadiran harian di lokasi proyek">
+    <ScreenShell title="Absensi Lapangan" subtitle="Catat kehadiran harian di lokasi proyek" refreshing={isRefreshing} onRefresh={async () => { setIsRefreshing(true); try { await loadAttendanceData(); } finally { setIsRefreshing(false); } }}>
       {errorMessage ? <StatusBanner message={errorMessage} tone="danger" /> : null}
 
       <Card>

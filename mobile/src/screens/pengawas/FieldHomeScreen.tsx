@@ -30,6 +30,7 @@ export function FieldHomeScreen(): React.JSX.Element {
   const [isLoading, setIsLoading] = useState(true);
   const [unreadCount, setUnreadCount] = useState(0);
   const [banner, setBanner] = useState<string | null>(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const loadData = useCallback(async () => {
     if (!auth) {
@@ -83,6 +84,8 @@ export function FieldHomeScreen(): React.JSX.Element {
   return (
     <ScreenShell
       title="Dashboard Lapangan"
+      refreshing={isRefreshing}
+      onRefresh={async () => { setIsRefreshing(true); setBanner(null); try { await loadData(); } catch (e) { setBanner(formatErrorMessage(e)); } finally { setIsRefreshing(false); } }}
       subtitle={auth ? `${auth.user.fullName} • ${auth.user.role}` : ""}
 rightAction={<TextButton label="Logout" onPress={() => void signOut()} />}
      >
@@ -105,6 +108,9 @@ rightAction={<TextButton label="Logout" onPress={() => void signOut()} />}
         <View style={styles.quickActionGrid}>
           <Pressable
             onPress={() => goToTab("Milestone")}
+            accessibilityRole="button"
+            accessibilityLabel="Update Milestone"
+            accessibilityHint="Laporkan progres unit"
             style={({ pressed }) => [styles.quickActionBtn, pressed && styles.quickActionBtnPressed]}
           >
             <Text style={styles.quickActionTitle}>Update Milestone</Text>
@@ -113,6 +119,9 @@ rightAction={<TextButton label="Logout" onPress={() => void signOut()} />}
 
           <Pressable
             onPress={() => goToTab("Unit")}
+            accessibilityRole="button"
+            accessibilityLabel="Daftar Unit"
+            accessibilityHint="Lihat status semua unit"
             style={({ pressed }) => [styles.quickActionBtn, pressed && styles.quickActionBtnPressed]}
           >
             <Text style={styles.quickActionTitle}>Daftar Unit</Text>
@@ -121,6 +130,9 @@ rightAction={<TextButton label="Logout" onPress={() => void signOut()} />}
 
           <Pressable
             onPress={() => goToTab("Kendala")}
+            accessibilityRole="button"
+            accessibilityLabel="Laporan Kendala"
+            accessibilityHint="Buat laporan baru"
             style={({ pressed }) => [styles.quickActionBtn, pressed && styles.quickActionBtnPressed]}
           >
             <Text style={styles.quickActionTitle}>Laporan Kendala</Text>
@@ -129,6 +141,9 @@ rightAction={<TextButton label="Logout" onPress={() => void signOut()} />}
 
           <Pressable
             onPress={() => goToTab("Notifikasi")}
+            accessibilityRole="button"
+            accessibilityLabel="Notifikasi"
+            accessibilityHint="Cek update terbaru"
             style={({ pressed }) => [styles.quickActionBtn, pressed && styles.quickActionBtnPressed]}
           >
             <Text style={styles.quickActionTitle}>Notifikasi</Text>

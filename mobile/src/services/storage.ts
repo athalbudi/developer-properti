@@ -76,11 +76,11 @@ export async function clearOfflineQueue(): Promise<void> {
 const BIOMETRIC_CRED_KEY = "simdp-biometric-credential";
 
 export async function setBiometricCredential(payload: { credentialId: string; publicKey: string }): Promise<void> {
-  await AsyncStorage.setItem(BIOMETRIC_CRED_KEY, JSON.stringify(payload));
+  await SecureStore.setItemAsync(BIOMETRIC_CRED_KEY, JSON.stringify(payload));
 }
 
 export async function getBiometricCredential(): Promise<{ credentialId: string; publicKey: string } | null> {
-  const raw = await AsyncStorage.getItem(BIOMETRIC_CRED_KEY);
+  const raw = await SecureStore.getItemAsync(BIOMETRIC_CRED_KEY);
   if (!raw) {
     return null;
   }
@@ -88,11 +88,11 @@ export async function getBiometricCredential(): Promise<{ credentialId: string; 
   try {
     return JSON.parse(raw) as { credentialId: string; publicKey: string };
   } catch {
-    await AsyncStorage.removeItem(BIOMETRIC_CRED_KEY);
+    await SecureStore.deleteItemAsync(BIOMETRIC_CRED_KEY);
     return null;
   }
 }
 
 export async function clearBiometricCredential(): Promise<void> {
-  await AsyncStorage.removeItem(BIOMETRIC_CRED_KEY);
+  await SecureStore.deleteItemAsync(BIOMETRIC_CRED_KEY);
 }

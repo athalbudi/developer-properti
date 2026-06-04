@@ -43,6 +43,7 @@ export function CustomerHomeScreen(): React.JSX.Element {
 
   const [overview, setOverview] = useState<CustomerOverview | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
@@ -94,12 +95,17 @@ export function CustomerHomeScreen(): React.JSX.Element {
       title="Portal Customer"
       subtitle={auth ? `${auth.user.fullName} • ${auth.user.email}` : ""}
       rightAction={<SecondaryButton label="Logout" onPress={() => void signOut()} />}
+      refreshing={isRefreshing}
+      onRefresh={async () => { setIsRefreshing(true); setErrorMessage(null); try { await loadData(); } catch (e) { setErrorMessage(e instanceof Error ? e.message : "Gagal memuat beranda customer"); } finally { setIsRefreshing(false); } }}
 >
        <Card>
          <SectionTitle title="Aksi Cepat" caption="Navigasi cepat untuk kebutuhan harian" />
         <View style={styles.quickActionGrid}>
           <Pressable
             onPress={() => goToTab("Progres")}
+            accessibilityRole="button"
+            accessibilityLabel="Lihat Progres"
+            accessibilityHint="Pantau pembangunan unit Anda"
             style={({ pressed }) => [styles.quickActionBtn, pressed && styles.quickActionBtnPressed]}
           >
             <Text style={styles.quickActionTitle}>Lihat Progres</Text>
@@ -108,6 +114,9 @@ export function CustomerHomeScreen(): React.JSX.Element {
 
           <Pressable
             onPress={() => goToTab("Tagihan")}
+            accessibilityRole="button"
+            accessibilityLabel="Tagihan"
+            accessibilityHint="Cek invoice dan pembayaran"
             style={({ pressed }) => [styles.quickActionBtn, pressed && styles.quickActionBtnPressed]}
           >
             <Text style={styles.quickActionTitle}>Tagihan</Text>
@@ -116,6 +125,9 @@ export function CustomerHomeScreen(): React.JSX.Element {
 
           <Pressable
             onPress={() => goToTab("Dokumen")}
+            accessibilityRole="button"
+            accessibilityLabel="Dokumen"
+            accessibilityHint="Akses berkas legal"
             style={({ pressed }) => [styles.quickActionBtn, pressed && styles.quickActionBtnPressed]}
           >
             <Text style={styles.quickActionTitle}>Dokumen</Text>
@@ -124,6 +136,9 @@ export function CustomerHomeScreen(): React.JSX.Element {
 
           <Pressable
             onPress={() => goToTab("Bantuan")}
+            accessibilityRole="button"
+            accessibilityLabel="Bantuan"
+            accessibilityHint="Buat tiket atau akses FAQ"
             style={({ pressed }) => [styles.quickActionBtn, pressed && styles.quickActionBtnPressed]}
           >
             <Text style={styles.quickActionTitle}>Bantuan</Text>

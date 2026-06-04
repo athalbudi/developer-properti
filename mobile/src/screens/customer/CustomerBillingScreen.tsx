@@ -311,9 +311,10 @@ export function CustomerBillingScreen(): React.JSX.Element {
             ) : null}
 
             <PrimaryButton
-              label={isSubmitting ? "Mengirim..." : "Kirim Bukti Pembayaran"}
+              label="Kirim Bukti Pembayaran"
               onPress={() => void submitProof()}
               disabled={isSubmitting}
+              loading={isSubmitting}
             />
           </>
         )}
@@ -354,10 +355,12 @@ export function CustomerBillingScreen(): React.JSX.Element {
               <EmptyState message="Belum ada riwayat pembayaran." />
             ) : (
               <View style={styles.listWrap}>
-                {payments.map((item) => (
+                {payments.map((item) => {
+                  const linkedInvoice = invoices.find((inv) => inv.id === item.invoiceId);
+                  return (
                   <View key={item.id} style={styles.listItem}>
                     <View style={styles.listItemTop}>
-                      <Text style={styles.invoiceName}>{item.invoiceId}</Text>
+                      <Text style={styles.invoiceName}>{linkedInvoice?.name ?? item.invoiceId}</Text>
                       <Badge
                         label={formatPaymentStatusLabel(item.status)}
                         tone={toneByPaymentStatus(item.status)}
@@ -365,10 +368,11 @@ export function CustomerBillingScreen(): React.JSX.Element {
                     </View>
                     <Text style={styles.invoiceMeta}>{formatCurrency(item.amount)}</Text>
                     <Text style={styles.invoiceMeta}>Metode: {item.method}</Text>
-                    {item.proofUrl ? <Text style={styles.invoiceMeta}>Bukti: {item.proofUrl}</Text> : null}
+                    {item.proofUrl ? <Text style={styles.invoiceMeta}>Bukti: Tersedia ✓</Text> : null}
                     <Text style={styles.invoiceMeta}>{formatDateTime(item.paidAt)}</Text>
                   </View>
-                ))}
+                  );
+                })}
               </View>
             )}
           </Card>
