@@ -1,0 +1,44 @@
+[33mcc41b29[m[33m ([m[1;31mupstream/main[m[33m, [m[1;31mupstream/HEAD[m[33m)[m feat: implement role-based sidebar navigation and supervisor dashboard page
+[33m5bdef46[m feat: add admin module pages for unit inventory, site planning, and house type management
+[33m1f9182e[m feat: implement sales transaction history and property unit management pages
+[33m2fd6d89[m feat: add KPR pipeline management page with drag-and-drop Kanban and list views
+[33m9aa1165[m feat: implement finance expense management dashboard and add KPR controller and UI modules
+[33me5bf7ce[m feat: implement finance management module and KPR legal pipeline dashboard
+[33m6961d42[m feat: implement finance invoice management and KPR status monitoring pages
+[33m28cea36[m feat: implement KPR pipeline management and finance billing module with backend services
+[33mfd0d53e[m feat: implement KPR application status management and document upload functionality with a new Kanban-style UI
+[33m8c76925[m feat: implement KPR application module and schema integration for mortgage tracking and finance management
+[33mcab3e3f[m feat: create finance module for booking verification and invoice management in admin dashboard
+[33m0e065cf[m feat: implement finance service with automated receipt generation and invoice management systems
+[33m74e8e77[m feat: implement finance invoice management module including booking verification, auto-split billing, and payment processing endpoints
+[33m8a17195[m feat: implement finance module for booking management, verification UI, and payment processing routes
+[33m1e7dffe[m feat: add finance modules for cashflow, billing, and expenses pages
+[33me03cdfb[m feat: implement sales activity management module with CRUD functionality and status tracking
+[33m30ef71f[m feat: implement sales module including lead management, booking system, and activity tracking APIs
+[33m5a89ad4[m feat: implement interactive sales pipeline kanban board with drag-and-drop status management
+[33m4a95364[m feat: implement sales module dashboard pages for transactions, unit management, leads, and activity tracking
+[33mba3bc00[m feat: implement sales module for lead management and unit booking functionality
+[33mebcadea[m feat: implement InventoryController for managing property types and kavling units
+[33m6f80ff8[m feat: implement inventory management module for property types and units with CRUD operations and API routes
+[33m3572b7f[m feat: implement project management dashboard with CRUD functionality and file upload support
+[33m76df6e9[m feat: implement backend modules for project and inventory management with full Prisma schema integration
+[33mc9381a8[m feat: implement dashboard and inventory management pages with sidebar layout
+[33mf2040c7[m feat: implement dashboard and project management modules for admin, supervisor, sales, and legal roles
+[33mc18bd22[m feat: implement dashboard legal and financial modules with initial data integration and seeding utilities
+[33mef520a3[m feat: implement billing and legal management modules with integrated dashboard views for finance, CRM, and admin roles.
+[33m38e4000[m feat: implement inventory management page and update API endpoints for property types and units
+[33mcf08ca7[m feat: initialize inventory and project management pages with backend integration and validation middleware
+[33mf7dc7f3[m feat: add project testing guide, dependency configuration, and database seeding script
+[33md4aa890[m build: remove redundant configuration files and associated build scripts
+[33m2a8877b[m feat: initialize full backend modular architecture with authentication, CRM, finance, and site-plan modules
+[33m4641d49[m feat: implement commission management system with calculation, approval, and disbursement workflows
+[33m130d584[m feat: implement legal and BAST management module including document tracking and handover scheduling
+[33mefffd45[m feat: implement construction progress tracking with image uploads and automatic unit status updates
+[33mfec97bd[m feat: implement billing module with invoice generation, payment processing, and history tracking services
+[33mac9348c[m feat: implement finance module with booking verification workflow and automated PDF receipt generation
+[33m40fa3d0[m feat: implement sales and inventory modules with transactional booking and RBAC support
+[33mf160283[m feat: implement backend core with Prisma schema, authentication service, and RESTful routes for project management
+[33m44b4f51[m feat: implement role-based dashboard views and core CRM, project, and finance modules
+[33m6271a51[m feat: implement admin dashboard modules including inventory, crm, finance, and project management pages
+[33m6cc82c3[m feat: implement admin dashboard modules with automated Phosphor icon migration scripts
+[33mdad236f[m feat: implement project authentication and integrate dynamic project data fetching in dashboard
